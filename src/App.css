@@ -1,0 +1,62 @@
+.input-container {
+  border: 1px solid black;
+  border-radius: 4%;
+  max-width: 200px;
+  /* height: 250px; */
+  padding: 20px;
+  margin: 20px;
+}
+label {
+  font-weight: 600;
+}
+
+.app-container {
+  display: flex;
+}
+.sidebar {
+  max-width: 30vw;
+  margin-left: 20px;
+}
+.sidebar h1 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  text-align: center;
+  margin-top: 30px;
+}
+
+.resume-container {
+  margin: 0 auto;
+  max-width: 70vw;
+}
+.resume-container h1 {
+  text-align: center;
+  font-weight: 600;
+  font-size: 2rem;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.resume {
+  border: 1px solid black;
+  width: 65vw;
+  height: 100vh;
+  margin-bottom: 50px;
+}
+
+.resume h2 {
+  text-align: center;
+  font-weight: 600;
+  font-size: 3rem;
+  margin-top: 15px;
+}
+.resume span {
+  font-size: 2.5rem;
+}
+
+.phone-email {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 100px 0px 100px;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
