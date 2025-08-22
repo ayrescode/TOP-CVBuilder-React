@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './App.css';
 
-function CVPersonalInfo({ name, profession, phone, email }) {
+function CVPersonalInfo({ name, profession, phone, email, skills }) {
   return (
     <div className='resume-container'>
       <h1>This is your new Resume!</h1>
@@ -12,6 +12,11 @@ function CVPersonalInfo({ name, profession, phone, email }) {
         <div className='phone-email'>
           <h4>{phone}</h4>
           <h4>{email}</h4>
+        </div>
+        <div>
+          {skills.map((skill) => {
+            return <p key={skill.id}>{`${skill.skillName}` + ':' + `${skill.skillDescription}`}</p>;
+          })}
         </div>
       </div>
     </div>
@@ -33,19 +38,57 @@ function PersonalInfo({ name, profession, phone, email, onNameChange, onProfessi
   );
 }
 
+function SkillInput({ skillName, skillDescription, onSkillChange, onskillDescriptionChange }) {
+  return (
+    <form action=''>
+      <label className='input-title'>Skill</label>
+      <input type='text' value={skillName} onChange={onSkillChange} />
+      <label className='input-title'>Skill Description</label>
+      <input type='text' value={skillDescription} onChange={onskillDescriptionChange} />
+    </form>
+  );
+}
+
 function App() {
+  // handling the logic for the personal information part of the cv.
   const [name, setName] = useState('');
   const [profession, setProfession] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  // const [skill, setSkill] = useState('');
 
   const handleNameChange = (event) => setName(event.target.value);
   const handleProfessionChange = (event) => setProfession(event.target.value);
   const handlePhoneChange = (event) => setPhone(event.target.value);
   const handleEmailChange = (event) => setEmail(event.target.value);
 
-  // const handleSkillChange = (event) => setSkill(event.target.value);
+  // skills part logic
+  const [skillArray, setSkillArray] = useState([{ id: crypto.randomUUID(), skillName: '', skillDescription: '' }]);
+
+  const handleAddInputButton = () => {
+    setSkillArray([...skillArray, { id: crypto.randomUUID(), skillName: '', skillDescription: '' }]);
+  };
+
+  const handleSkillchange = (skillId, newSkillName) => {
+    setSkillArray(
+      skillArray.map((skill) => {
+        if (skill.id === skillId) {
+          return { ...skill, skillName: newSkillName };
+        }
+        return skill;
+      })
+    );
+  };
+  const handleSkillDescriptionchange = (skillId, newSkillDescription) => {
+    setSkillArray(
+      skillArray.map((skill) => {
+        if (skill.id === skillId) {
+          return { ...skill, skillDescription: newSkillDescription };
+        }
+        return skill;
+      })
+    );
+  };
+
   return (
     <div className='app-container'>
       <div className='sidebar'>
@@ -53,8 +96,14 @@ function App() {
         <div>
           <PersonalInfo name={name} profession={profession} phone={phone} email={email} onNameChange={handleNameChange} onProfessionChange={handleProfessionChange} onPhoneChange={handlePhoneChange} onEmailChange={handleEmailChange} />
         </div>
+        <div className='input-container'>
+          {skillArray.map((skill) => (
+            <SkillInput key={skill.id} skillName={skill.skillName} skillDescription={skill.skillDescription} onSkillChange={(event) => handleSkillchange(skill.id, event.target.value)} onskillDescriptionChange={(event) => handleSkillDescriptionchange(skill.id, event.target.value)} />
+          ))}
+          <button onClick={handleAddInputButton}>+</button>
+        </div>
       </div>
-      <CVPersonalInfo name={name} profession={profession} phone={phone} email={email} />
+      <CVPersonalInfo name={name} profession={profession} phone={phone} email={email} skills={skillArray} />
     </div>
   );
 }
