@@ -15,7 +15,11 @@ function CVPersonalInfo({ name, profession, phone, email, skills }) {
         </div>
         <div>
           {skills.map((skill) => {
-            return <p key={skill.id}>{`${skill.skillName}` + ':' + `${skill.skillDescription}`}</p>;
+            return (
+              <p key={skill.id} className='skill'>
+                <strong>{`${skill.skillName} `} </strong> {`${skill.skillDescription}`}
+              </p>
+            );
           })}
         </div>
       </div>
@@ -38,13 +42,14 @@ function PersonalInfo({ name, profession, phone, email, onNameChange, onProfessi
   );
 }
 
-function SkillInput({ skillName, skillDescription, onSkillChange, onskillDescriptionChange }) {
+function SkillInput({ skillName, skillDescription, onSkillChange, onskillDescriptionChange, handleClick }) {
   return (
     <form action=''>
       <label className='input-title'>Skill</label>
       <input type='text' value={skillName} onChange={onSkillChange} />
       <label className='input-title'>Skill Description</label>
       <input type='text' value={skillDescription} onChange={onskillDescriptionChange} />
+      <button onClick={handleClick}>Delete</button>
     </form>
   );
 }
@@ -88,6 +93,9 @@ function App() {
       })
     );
   };
+  const handleDelete = (skillId) => {
+    setSkillArray(skillArray.filter((skill) => skill.id !== skillId));
+  };
 
   return (
     <div className='app-container'>
@@ -98,7 +106,7 @@ function App() {
         </div>
         <div className='input-container'>
           {skillArray.map((skill) => (
-            <SkillInput key={skill.id} skillName={skill.skillName} skillDescription={skill.skillDescription} onSkillChange={(event) => handleSkillchange(skill.id, event.target.value)} onskillDescriptionChange={(event) => handleSkillDescriptionchange(skill.id, event.target.value)} />
+            <SkillInput key={skill.id} skillName={skill.skillName} skillDescription={skill.skillDescription} onSkillChange={(event) => handleSkillchange(skill.id, event.target.value)} onskillDescriptionChange={(event) => handleSkillDescriptionchange(skill.id, event.target.value)} handleClick={() => handleDelete(skill.id)} />
           ))}
           <button onClick={handleAddInputButton}>+</button>
         </div>
