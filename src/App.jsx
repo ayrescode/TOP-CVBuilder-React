@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './App.css';
 
-function CVPersonalInfo({ name, profession, phone, email, skills }) {
+function CVPersonalInfo({ name, profession, phone, email, skills, experience }) {
   return (
     <div className='resume-container'>
       <h1>This is your new Resume!</h1>
@@ -32,6 +32,15 @@ function CVPersonalInfo({ name, profession, phone, email, skills }) {
             );
           })}
         </div>
+        <div>
+          {experience.map((experience) => {
+            return (
+              <p key={experience.id} className='skill'>
+                {experience.experienceName} {experience.experienceDateFrom} {experience.experienceDateTo}
+              </p>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -51,32 +60,31 @@ function PersonalInfo({ name, profession, phone, email, onNameChange, onProfessi
     </div>
   );
 }
-
-function SkillInput({ skillName, skillDescription, onSkillChange, onskillDescriptionChange, handleClick }) {
+function SkillInput({ skill, onChange, handleClick }) {
   return (
     <form action=''>
       <label className='input-title'>Skill</label>
-      <input type='text' value={skillName} onChange={onSkillChange} />
+      <input type='text' name='skillName' value={skill.skillName} onChange={onChange} />
       <label className='input-title'>Skill Description</label>
-      <input type='text' value={skillDescription} onChange={onskillDescriptionChange} />
+      <input type='text' name='skillDescription' value={skill.skillDescription} onChange={onChange} />
       <button onClick={handleClick}>Delete</button>
     </form>
   );
 }
-function ExperienceInput({ experienceName, experienceDateFrom, experienceDateTo, experienceDescription, onExperienceChange, onExperienceDateFromChange, onExperienceDateToChange, onExperienceDescriptionChange, handleClick }) {
+function ExperienceInput({ experience, onChange, handleClick }) {
   return (
     <form action=''>
       <label className='input-title'>Experience</label>
-      <input type='text' value={experienceName} onChange={onExperienceChange} />
+      <input type='text' name='experienceName' value={experience.experienceName} onChange={onChange} />
       <label className='input-title'>Experience Date From</label>
-      <input type='date' value={experienceDateFrom} onChange={onExperienceDateFromChange} />
+      <input type='date' name='experienceDateFrom' value={experience.experienceDateFrom} onChange={onChange} />
       <br />
       <label className='input-title'>Experience Date To</label>
-      <input type='date' value={experienceDateTo} onChange={onExperienceDateToChange} />
+      <input type='date' name='experienceDateTo' value={experience.experienceDateTo} onChange={onChange} />
       <br />
 
       <label className='input-title'>Experience Description</label>
-      <input type='text' value={experienceDescription} onChange={onExperienceDescriptionChange} />
+      <input type='text' name='experienceDescription' value={experience.experienceDescription} onChange={onChange} />
       <button onClick={handleClick}>Delete</button>
     </form>
   );
@@ -101,21 +109,11 @@ function App() {
     setSkillArray([...skillArray, { id: crypto.randomUUID(), skillName: '', skillDescription: '' }]);
   };
 
-  const handleSkillchange = (skillId, newSkillName) => {
-    setSkillArray(
-      skillArray.map((skill) => {
+  const handleSkillchange = (skillId, name, value) => {
+    setSkillArray((prevSkills) =>
+      prevSkills.map((skill) => {
         if (skill.id === skillId) {
-          return { ...skill, skillName: newSkillName };
-        }
-        return skill;
-      })
-    );
-  };
-  const handleSkillDescriptionchange = (skillId, newSkillDescription) => {
-    setSkillArray(
-      skillArray.map((skill) => {
-        if (skill.id === skillId) {
-          return { ...skill, skillDescription: newSkillDescription };
+          return { ...skill, [name]: value };
         }
         return skill;
       })
@@ -127,6 +125,17 @@ function App() {
 
   // Logic for experience camp
   const [experienceArray, setExperienceArray] = useState([{ id: crypto.randomUUID(), experienceName: '', experienceDateFrom: '', experienceDateTo: '', experienceDescription: '' }]);
+
+  const handleExperiencechange = (experienceId, name, value) => {
+    setExperienceArray((prevExperiences) =>
+      prevExperiences.map((experience) => {
+        if (experience.id === experienceId) {
+          return { ...experience, [name]: value };
+        }
+        return experience;
+      })
+    );
+  };
 
   const handleAddExperienceButton = () => {
     setExperienceArray([...experienceArray, { id: crypto.randomUUID(), experienceName: '', experienceDateFrom: '', experienceDateTo: '', experienceDescription: '' }]);
@@ -144,19 +153,19 @@ function App() {
         </div>
         <div className='input-container'>
           {skillArray.map((skill) => (
-            <SkillInput key={skill.id} skillName={skill.skillName} skillDescription={skill.skillDescription} onSkillChange={(event) => handleSkillchange(skill.id, event.target.value)} onskillDescriptionChange={(event) => handleSkillDescriptionchange(skill.id, event.target.value)} handleClick={() => handleDelete(skill.id)} />
+            <SkillInput key={skill.id} skill={skill} onChange={(event) => handleSkillchange(skill.id, event.target.name, event.target.value)} handleClick={() => handleDelete(skill.id)} />
           ))}
           <button onClick={handleAddInputButton}>+</button>
         </div>
         <div className='input-container'>
           {experienceArray.map((experience) => (
-            <ExperienceInput key={experience.id} experienceName={experience.experienceName} experienceDateFrom={experience.experienceDateFrom} experienceDateTo={experience.experienceDateTo} experienceDescription={experience.experienceDescription} handleClick={() => handleDeleteExp(experience.id)} />
+            <ExperienceInput key={experience.id} experience={experience} onChange={(event) => handleExperiencechange(experience.id, event.target.name, event.target.value)} handleClick={() => handleDeleteExp(experience.id)} />
           ))}
 
           <button onClick={handleAddExperienceButton}>+</button>
         </div>
       </div>
-      <CVPersonalInfo name={name} profession={profession} phone={phone} email={email} skills={skillArray} />
+      <CVPersonalInfo name={name} profession={profession} phone={phone} email={email} skills={skillArray} experience={experienceArray} />
     </div>
   );
 }
