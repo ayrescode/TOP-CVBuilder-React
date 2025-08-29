@@ -42,6 +42,9 @@ label {
   height: 100vh;
   margin-bottom: 50px;
 }
+.resume > :first-child {
+  margin-bottom: 20px;
+}
 
 .resume h2 {
   text-align: center;
@@ -49,7 +52,7 @@ label {
   font-size: 3rem;
   margin-top: 15px;
 }
-.resume span {
+span {
   font-size: 2.5rem;
 }
 
