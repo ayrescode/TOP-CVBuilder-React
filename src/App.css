@@ -72,3 +72,19 @@ strong {
 .skill {
   margin: 0px 50px 0px 50px;
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-area,
+  .printable-area * {
+    visibility: visible;
+    width: 100vw;
+  }
+  .printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}

@@ -1,47 +1,59 @@
 import React, { useState } from 'react';
 import './App.css';
 
-function CVPersonalInfo({ name, profession, phone, email, skills, experience }) {
+function CVPersonalInfo({ name, profession, phone, email, skills, experience, education }) {
   return (
     <div className='resume-container'>
       <h1>This is your new Resume!</h1>
-      <div className='resume'>
-        <div>
-          <h2>
-            {name}{' '}
-            <span>
-              {name != '' && profession != '' ? '-' : ''} {profession}
-            </span>
-          </h2>
-          <div className='phone-email'>
-            <h4>{phone}</h4>
-            <h4>{email}</h4>
+      <div className='resume '>
+        <div className='printable-area'>
+          <div>
+            <h2>
+              {name}{' '}
+              <span>
+                {name != '' && profession != '' ? '-' : ''} {profession}
+              </span>
+            </h2>
+            <div className='phone-email'>
+              <h4>{phone}</h4>
+              <h4>{email}</h4>
+            </div>
+          </div>
+          <div>
+            <h1>{skills[0].skillName != '' ? 'Skills' : ''}</h1>
+            {skills.map((skill) => {
+              return (
+                <p key={skill.id} className='skill'>
+                  <strong>
+                    {`${skill.skillName}`}
+                    {skill.skillName != '' && skill.skillDescription != '' ? ':' : ''}
+                  </strong>
+                  {` ${skill.skillDescription}`}
+                </p>
+              );
+            })}
+          </div>
+          <div>
+            {experience.map((experience) => {
+              return (
+                <p key={experience.id} className='skill'>
+                  {experience.experienceName} {experience.experienceDateFrom} {experience.experienceDateTo}
+                </p>
+              );
+            })}
+          </div>
+          <div>
+            {education.map((education) => {
+              return (
+                <p key={education.id} className='skill'>
+                  {education.educationName} {education.course} {education.completionDate}
+                </p>
+              );
+            })}
           </div>
         </div>
-        <div>
-          <h1>{skills[0].skillName != '' ? 'Skills' : ''}</h1>
-          {skills.map((skill) => {
-            return (
-              <p key={skill.id} className='skill'>
-                <strong>
-                  {`${skill.skillName}`}
-                  {skill.skillName != '' && skill.skillDescription != '' ? ':' : ''}
-                </strong>
-                {` ${skill.skillDescription}`}
-              </p>
-            );
-          })}
-        </div>
-        <div>
-          {experience.map((experience) => {
-            return (
-              <p key={experience.id} className='skill'>
-                {experience.experienceName} {experience.experienceDateFrom} {experience.experienceDateTo}
-              </p>
-            );
-          })}
-        </div>
       </div>
+      <button onClick={() => window.print()}>Print your new resume! </button>
     </div>
   );
 }
@@ -71,6 +83,7 @@ function SkillInput({ skill, onChange, handleClick }) {
     </form>
   );
 }
+
 function ExperienceInput({ experience, onChange, handleClick }) {
   return (
     <form action=''>
@@ -85,6 +98,19 @@ function ExperienceInput({ experience, onChange, handleClick }) {
 
       <label className='input-title'>Experience Description</label>
       <input type='text' name='experienceDescription' value={experience.experienceDescription} onChange={onChange} />
+      <button onClick={handleClick}>Delete</button>
+    </form>
+  );
+}
+function EducationInput({ education, onChange, handleClick }) {
+  return (
+    <form action=''>
+      <label className='input-title'>Skill</label>
+      <input type='text' name='educationName' value={education.educationName} onChange={onChange} />
+      <label className='input-title'>Course</label>
+      <input type='text' name='course' value={education.course} onChange={onChange} />
+      <label className='input-title'>Completion Date</label>
+      <input type='date' name='completionDate' value={education.completionDate} onChange={onChange} />
       <button onClick={handleClick}>Delete</button>
     </form>
   );
@@ -136,12 +162,32 @@ function App() {
       })
     );
   };
-
   const handleAddExperienceButton = () => {
     setExperienceArray([...experienceArray, { id: crypto.randomUUID(), experienceName: '', experienceDateFrom: '', experienceDateTo: '', experienceDescription: '' }]);
   };
   const handleDeleteExp = (experienceId) => {
     setExperienceArray(experienceArray.filter((experience) => experience.id !== experienceId));
+  };
+
+  // Education logic
+  const [educationArray, setEducationArray] = useState([{ id: crypto.randomUUID(), educationName: '', course: '', completionDate: '' }]);
+
+  const handleEducationchange = (educationId, name, value) => {
+    setEducationArray((prevEducations) =>
+      prevEducations.map((education) => {
+        if (education.id === educationId) {
+          return { ...education, [name]: value };
+        }
+        return education;
+      })
+    );
+  };
+
+  const handleAddEducationButton = () => {
+    setEducationArray([...educationArray, { id: crypto.randomUUID(), educationName: '', course: '', completionDate: '' }]);
+  };
+  const handleDeleteEdu = (educationId) => {
+    setEducationArray(educationArray.filter((education) => education.id !== educationId));
   };
 
   return (
@@ -164,8 +210,15 @@ function App() {
 
           <button onClick={handleAddExperienceButton}>+</button>
         </div>
+        <div className='input-container'>
+          {educationArray.map((education) => (
+            <EducationInput key={education.id} education={education} onChange={(event) => handleEducationchange(education.id, event.target.name, event.target.value)} handleClick={() => handleDeleteEdu(education.id)} />
+          ))}
+
+          <button onClick={handleAddEducationButton}>+</button>
+        </div>
       </div>
-      <CVPersonalInfo name={name} profession={profession} phone={phone} email={email} skills={skillArray} experience={experienceArray} />
+      <CVPersonalInfo name={name} profession={profession} phone={phone} email={email} skills={skillArray} experience={experienceArray} education={educationArray} />
     </div>
   );
 }
