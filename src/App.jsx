@@ -38,6 +38,7 @@ function CVPersonalInfo({ name, profession, phone, email, skills, experience, ed
               return (
                 <p key={experience.id} className='skill'>
                   {experience.experienceName} {experience.experienceDateFrom} {experience.experienceDateTo}
+                  {experience.experienceDescription}
                 </p>
               );
             })}
@@ -105,9 +106,9 @@ function ExperienceInput({ experience, onChange, handleClick }) {
 function EducationInput({ education, onChange, handleClick }) {
   return (
     <form action=''>
-      <label className='input-title'>Skill</label>
+      <label className='input-title'>Institution</label>
       <input type='text' name='educationName' value={education.educationName} onChange={onChange} />
-      <label className='input-title'>Course</label>
+      <label className='input-title'>Course </label>
       <input type='text' name='course' value={education.course} onChange={onChange} />
       <label className='input-title'>Completion Date</label>
       <input type='date' name='completionDate' value={education.completionDate} onChange={onChange} />
